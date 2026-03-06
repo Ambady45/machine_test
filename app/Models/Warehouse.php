@@ -8,14 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Warehouse extends Model
 {
     use HasFactory;
-    protected $fillable = ['name','user_id'];
+ protected $fillable=['name','location'];
 
-    public function user() {
-        return $this->belongsTo(User::class);
-    }
-
-    public function products() {
+    public function products()
+    {
         return $this->hasMany(Product::class);
-    
-}
+    }
 }

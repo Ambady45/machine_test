@@ -9,39 +9,65 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-     public function index()
+   
+    public function index($warehouse_id)
     {
-        $products = Product::with('warehouse')->get();
-        return view('products.index', compact('products'));
-    }
+   
+   $warehouse = Warehouse::findOrFail($warehouse_id);
 
-    public function create()
-    {
-        $warehouses = Warehouse::all();
-        return view('products.create', compact('warehouses'));
-    }
+    $products = Product::where('warehouse_id',$warehouse_id)->get();
 
-    public function store(Request $request)
-    {
-        Product::create($request->only('name','quantity','warehouse_id'));
-        return redirect()->route('products.index');
-    }
+    return view('products.index', compact('products','warehouse'));
+        }
 
-    public function edit(Product $product)
-    {
-        $warehouses = Warehouse::all();
-        return view('products.edit', compact('product','warehouses'));
-    }
+            public function create()
+            {
+                 $warehouses = Warehouse::all();
+                return view('products.create',compact('warehouses'));
+            }
 
-    public function update(Request $request, Product $product)
-    {
-        $product->update($request->only('name','quantity','warehouse_id'));
-        return redirect()->route('products.index');
-    }
+            public function store(Request $request)
+            {
+                Product::create($request->all());
 
-    public function destroy(Product $product)
-    {
-        $product->delete();
-        return redirect()->route('products.index');
+                return redirect()->route('products.index');
+            }
+
+            public function edit($id)
+            {
+                $product = Product::findOrFail($id);
+
+             return view('products.edit', compact('product'));
+            }
+
+            public function update(Request $request,$id)
+            {
+                 $product = Product::findOrFail($id);
+
+    $product->update([
+        'name' => $request->name,
+        'quantity' => $request->quantity,
+        'price' => $request->price
+    ]);
+
+    return redirect()->route('products.index', $product->warehouse_id);
+
+    
     }
+            public function destroy($id){
+             $product = Product::findOrFail($id);
+              $product->delete();
+
+    return redirect()->route('products.index');
+}
+
+public function warehouseProducts($id)
+{
+    $warehouse = Warehouse::findOrFail($id);
+
+    $products = Product::where('warehouse_id',$id)->get();
+
+    return view('products.index', compact('products','warehouse'));
+}
+
 }

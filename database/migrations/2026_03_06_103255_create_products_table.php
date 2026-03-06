@@ -12,13 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-        $table->id();
+           $table->id();
+        $table->foreignId('warehouse_id')->constrained()->onDelete('cascade');
         $table->string('name');
-        $table->integer('quantity'); // stock in warehouse
-        $table->unsignedBigInteger('warehouse_id');
+        $table->integer('quantity');
+        $table->decimal('price',8,2);
         $table->timestamps();
-        $table->foreign('warehouse_id')->references('id')->on('warehouses')->onDelete('cascade');
-        });
+    });
     }
 
     /**

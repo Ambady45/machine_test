@@ -12,12 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('warehouses', function (Blueprint $table) {
-          $table->id();
-            $table->string('name');
-            $table->unsignedBigInteger('user_id'); // owner
-            $table->timestamps();
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-                });
+            $table->id();
+        $table->string('name');
+        $table->string('location');
+        $table->timestamps();
+    });
     }
 
     /**
